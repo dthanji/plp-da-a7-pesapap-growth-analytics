@@ -28,4 +28,10 @@ pip install -r requirements.txt
 python generate_data.py          # creates users.csv, transactions.csv, experiment.csv (git-ignored)
 jupyter nbconvert --to notebook --execute --inplace pesapap_analysis.ipynb
 ```
-The notebook regenerates the CSVs if missing, builds `pesapap.db` (SQLite, git-ignored), runs every query in `sql/queries.sql` through `pd.read_sql`, then produces the KPI scorecard and metric dictionary, RFM segment counts, the cohort retention table (incomplete cells flagged `*`) and the experiment analysis.
+The notebook regenerates the CSVs if missing, builds `pesapap.db` (SQLite, git-ignored), runs every query in `sql/queries.sql` through `pd.read_sql`, then produces, in this order: validation, KPI scorecard with metric dictionary, RFM segment counts, cohort retention table (incomplete cells flagged `*`), the experiment analysis (H0/H1, balance check, chi-square, relative lift, 95% CI), and finally every SQL answer a-h.
+
+## Git hygiene
+`.gitignore` (repo root) excludes generated files: `*.db`, `users.csv`, `transactions.csv`, `experiment.csv`, `.ipynb_checkpoints/`, `__pycache__/`.
+
+## Notes on the SQL
+`sql/queries.sql` holds the validation query and questions a-h, each preceded by its business question. Questions **g** (month-over-month GMV) and **h** (repeat-transaction gaps) both use a CTE, `CASE WHEN` and `LAG`.
